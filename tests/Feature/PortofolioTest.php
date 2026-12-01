@@ -1,22 +1,91 @@
 <?php
 
-test('halaman depan menampilkan isi portofolio', function () {
+beforeEach(function () {
     $this->withoutVite();
 
-    $response = $this->get(route('home'));
+    // Request tes bawaan Symfony mengaku berbahasa Inggris (en-us), jadi tetapkan
+    // bahasa Indonesia sebagai titik awal. Tes bahasa Inggris menimpanya sendiri.
+    $this->withHeader('Accept-Language', 'id-ID,id;q=0.9');
+});
 
-    $response->assertOk()
+test('halaman depan menampilkan isi portofolio', function () {
+    $this->get(route('home'))
+        ->assertOk()
         ->assertSee('Muhammad Ridwan Hidayatullah')
         ->assertSee('Udunan')
         ->assertSee('Website Resmi Setukpa Lemdiklat Polri')
         ->assertSee('SIPKKJ')
+        ->assertSee('BIMSIS')
         ->assertSee('Alat tempur sehari-hari')
         ->assertSee('mailto:ridwanhh10@gmail.com', false);
 });
 
-test('halaman depan tidak menampilkan tautan login atau daftar', function () {
-    $this->withoutVite();
+test('halaman depan punya tombol mode gelap dan kembali ke atas', function () {
+    $this->get(route('home'))
+        ->assertSee('data-tombol-tema', false)
+        ->assertSee('data-tombol-atas', false)
+        ->assertSee('Kembali ke atas');
+});
 
+test('halaman depan punya animasi muncul, mengetik, dan garis kemajuan', function () {
+    $this->get(route('home'))
+        ->assertSee('data-muncul', false)
+        ->assertSee('data-ketik', false)
+        ->assertSee('data-progres', false)
+        ->assertSee('System Analyst');
+});
+
+test('halaman depan menampilkan foto, tangkapan layar, dan sertifikat', function () {
+    $this->get(route('home'))
+        ->assertSee('gambar/ridwan.webp', false)
+        ->assertSee('gambar/proyek/sipkkj-kesjas-awal.webp', false)
+        ->assertSee('gambar/sertifikat/bnsp-cwdev.webp', false)
+        ->assertSee('data-lightbox', false);
+});
+
+test('semua gambar yang dirujuk config benar-benar ada', function () {
+    $berkas = collect(config('portofolio.proyek'))->merge(config('portofolio.aplikasi_pribadi'))
+        ->pluck('gambar')->flatten(1)->pluck('src')
+        ->merge(collect(config('portofolio.pencapaian'))->pluck('gambar'))
+        ->push(config('portofolio.foto'), config('portofolio.cv'))
+        ->filter();
+
+    $berkas->each(fn (string $path) => expect(public_path($path))->toBeFile());
+});
+
+test('bahasa bawaan adalah indonesia', function () {
+    $this->get(route('home'))
+        ->assertSee('<html lang="id"', false)
+        ->assertSee('Lihat proyek saya');
+});
+
+test('pengunjung bisa pindah ke bahasa inggris dan kembali', function () {
+    $this->from(route('home'))
+        ->get(route('bahasa', 'en'))
+        ->assertRedirect(route('home'));
+
+    $this->get(route('home'))
+        ->assertSee('<html lang="en"', false)
+        ->assertSee('See my projects')
+        ->assertSee('Official Website of Setukpa Lemdiklat Polri')
+        ->assertDontSee('Lihat proyek saya');
+
+    $this->get(route('bahasa', 'id'));
+
+    $this->get(route('home'))->assertSee('Lihat proyek saya');
+});
+
+test('browser berbahasa inggris langsung mendapat versi inggris', function () {
+    $this->withHeader('Accept-Language', 'en-US,en;q=0.9')
+        ->get(route('home'))
+        ->assertSee('See my projects');
+});
+
+test('bahasa yang tidak didukung ditolak', function () {
+    $this->get('/bahasa/fr')->assertNotFound();
+});
+
+test('halaman depan tidak menampilkan tautan login atau daftar', function () {
     $this->get(route('home'))
         ->assertDontSee('Log in')
         ->assertDontSee('Register');
@@ -33,8 +102,6 @@ test('halaman login tetap bisa dibuka tanpa tautan daftar', function () {
 });
 
 test('tombol whatsapp hanya muncul kalau nomornya diisi', function () {
-    $this->withoutVite();
-
     config(['portofolio.kontak.whatsapp' => null]);
     $this->get(route('home'))->assertDontSee('wa.me', false);
 
@@ -43,15 +110,12 @@ test('tombol whatsapp hanya muncul kalau nomornya diisi', function () {
 });
 
 test('tombol unduh cv hanya muncul kalau filenya ada', function () {
-    $this->withoutVite();
-
     config(['portofolio.cv' => 'cv/tidak-ada.pdf']);
+
     $this->get(route('home'))->assertDontSee('Unduh CV');
 });
 
 test('udunan tampil sebagai segera rilis sampai url-nya diisi', function () {
-    $this->withoutVite();
-
     $this->get(route('home'))
         ->assertSee('Segera rilis')
         ->assertDontSee('Coba Udunan');
