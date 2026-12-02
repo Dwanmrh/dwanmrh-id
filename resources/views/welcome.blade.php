@@ -48,7 +48,10 @@
 
         <header id="atas" data-kepala class="z-40 border-b border-transparent bg-latar/85 backdrop-blur transition-colors md:sticky md:top-0 data-tergulir:border-garis">
             <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-6 py-3">
-                <a href="#atas" class="inline-flex min-h-11 items-center font-display text-2xl font-bold">dwanmrh<span class="text-aksen">.id</span></a>
+                <a href="#atas" class="inline-flex min-h-11 items-center gap-2.5 font-display text-2xl font-bold" aria-label="dwanmrh.id">
+                    <svg class="size-9 shrink-0" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" class="fill-aksen"/><g class="text-latar" transform="translate(-1 0)"><circle cx="27.5" cy="35.5" r="12.5" fill="none" stroke="currentColor" stroke-width="7"/><path d="M36.5 51.5V15.5a3.5 3.5 0 0 1 7 0V51.5Z" fill="currentColor"/><circle cx="51" cy="48" r="3.5" fill="currentColor" opacity=".7"/></g></svg>
+                    <span>dwanmrh<span class="text-aksen">.id</span></span>
+                </a>
 
                 <div class="flex items-center gap-2 md:order-last">
                     <div class="flex rounded-full border border-garis bg-kartu p-1 text-sm font-semibold" role="group" aria-label="{{ __('Pilih bahasa') }}">
