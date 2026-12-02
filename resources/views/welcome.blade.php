@@ -21,13 +21,11 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{{ $p['nama'] }} · {{ $p['peran'] }}</title>
+        <title>dwanmrh.id · {{ $p['peran'] }}</title>
         <meta name="description" content="{{ __('Portofolio :nama, :peran. Proyek, keahlian, dan kontak.', ['nama' => $p['nama'], 'peran' => $p['peran']]) }}">
         <meta name="theme-color" content="#16213A">
 
-        <link rel="icon" href="/favicon.ico" sizes="any">
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        @include('partials.favicon')
 
         {{-- Pasang tema sebelum halaman tampil supaya tidak berkedip. Kuncinya sama dengan Flux, jadi halaman login ikut. --}}
         <script>
@@ -46,15 +44,21 @@
         <div data-progres class="fixed left-0 top-0 z-60 h-0.5 w-full origin-left scale-x-0 bg-aksen" aria-hidden="true"></div>
         <a href="#isi" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-tinta focus:px-4 focus:py-2 focus:text-latar">{{ __('Langsung ke isi') }}</a>
 
-        <header id="atas" data-kepala class="z-40 border-b border-transparent bg-latar/85 backdrop-blur transition-colors md:sticky md:top-0 data-tergulir:border-garis">
-            <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-6 py-3">
+        <header id="atas" data-kepala class="sticky top-0 z-40 border-b border-transparent bg-latar/85 backdrop-blur transition-colors data-tergulir:border-garis">
+            <div class="mx-auto flex max-w-6xl items-center justify-between gap-x-6 px-6 py-3">
                 <a href="#atas" class="inline-flex min-h-11 items-center gap-2.5 font-display text-2xl font-bold" aria-label="dwanmrh.id">
                     <svg class="size-9 shrink-0" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" class="fill-aksen"/><g class="text-latar" transform="translate(-1 0)"><circle cx="27.5" cy="35.5" r="12.5" fill="none" stroke="currentColor" stroke-width="7"/><path d="M36.5 51.5V15.5a3.5 3.5 0 0 1 7 0V51.5Z" fill="currentColor"/><circle cx="51" cy="48" r="3.5" fill="currentColor" opacity=".7"/></g></svg>
                     <span>dwanmrh<span class="text-aksen">.id</span></span>
                 </a>
 
-                <div class="flex items-center gap-2 md:order-last">
-                    <div class="flex rounded-full border border-garis bg-kartu p-1 text-sm font-semibold" role="group" aria-label="{{ __('Pilih bahasa') }}">
+                <nav class="hidden items-center gap-x-5 lg:flex" aria-label="{{ __('Navigasi utama') }}">
+                    @foreach ($menu as $tujuan => $teks)
+                        <a href="#{{ $tujuan }}" data-menu="{{ $tujuan }}" class="inline-flex min-h-11 items-center text-[15px] font-medium transition hover:text-aksen aria-current:text-aksen aria-current:underline aria-current:decoration-2 aria-current:underline-offset-8">{{ $teks }}</a>
+                    @endforeach
+                </nav>
+
+                <div class="flex items-center gap-2">
+                    <div class="hidden sm:flex rounded-full border border-garis bg-kartu p-1 text-sm font-semibold" role="group" aria-label="{{ __('Pilih bahasa') }}">
                         @foreach (['id' => 'ID', 'en' => 'EN'] as $kode => $teks)
                             <a href="{{ route('bahasa', $kode) }}" hreflang="{{ $kode }}" lang="{{ $kode }}"
                                @if ($bahasa === $kode) aria-current="true" @endif
@@ -70,15 +74,37 @@
                         <svg class="hidden size-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
                     </button>
                     @if ($adaCv)
-                        <a href="{{ url($p['cv']) }}" download class="hidden min-h-11 items-center rounded-full border-[1.5px] border-aksen px-4.5 text-[15px] font-semibold text-aksen transition hover:bg-aksen hover:text-aksen-isi sm:inline-flex">{{ __('Unduh CV') }}</a>
+                        <a href="{{ url($p['cv']) }}" download class="hidden min-h-11 items-center rounded-full border-[1.5px] border-aksen px-4.5 text-[15px] font-semibold text-aksen transition hover:bg-aksen hover:text-aksen-isi lg:inline-flex">{{ __('Unduh CV') }}</a>
                     @endif
+                    <button type="button" data-tombol-menu aria-expanded="false" aria-controls="menu-seluler" aria-label="{{ __('Menu') }}"
+                            class="group inline-flex size-11 items-center justify-center rounded-full border border-garis bg-kartu transition hover:border-tinta lg:hidden">
+                        <svg class="size-5 group-aria-expanded:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                        <svg class="hidden size-5 group-aria-expanded:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                    </button>
                 </div>
+            </div>
 
-                <nav class="order-last flex w-full flex-wrap items-center gap-x-5 md:order-0 md:w-auto" aria-label="{{ __('Navigasi utama') }}">
+            {{-- Menu untuk HP dan tablet, dibuka lewat tombol garis tiga. --}}
+            <div id="menu-seluler" hidden class="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-garis bg-latar lg:hidden">
+                <nav class="mx-auto flex max-w-6xl flex-col px-6 py-2" aria-label="{{ __('Navigasi utama') }}">
                     @foreach ($menu as $tujuan => $teks)
-                        <a href="#{{ $tujuan }}" data-menu="{{ $tujuan }}" class="inline-flex min-h-11 items-center text-[15px] font-medium transition hover:text-aksen aria-current:text-aksen aria-current:underline aria-current:decoration-2 aria-current:underline-offset-8">{{ $teks }}</a>
+                        <a href="#{{ $tujuan }}" data-menu="{{ $tujuan }}" class="flex min-h-13 items-center border-b border-garis text-lg font-medium transition last:border-b-0 hover:text-aksen aria-current:text-aksen">{{ $teks }}</a>
                     @endforeach
                 </nav>
+                <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-6 pb-5 pt-1">
+                    <div class="flex sm:hidden rounded-full border border-garis bg-kartu p-1 text-sm font-semibold" role="group" aria-label="{{ __('Pilih bahasa') }}">
+                        @foreach (['id' => 'ID', 'en' => 'EN'] as $kode => $teks)
+                            <a href="{{ route('bahasa', $kode) }}" hreflang="{{ $kode }}" lang="{{ $kode }}"
+                               @if ($bahasa === $kode) aria-current="true" @endif
+                               class="inline-flex min-h-9 min-w-10 items-center justify-center rounded-full px-2.5 transition hover:text-aksen aria-current:bg-tinta aria-current:text-latar aria-current:hover:text-latar">
+                                <span class="sr-only">{{ $kode === 'id' ? 'Bahasa Indonesia' : 'English' }}</span><span aria-hidden="true">{{ $teks }}</span>
+                            </a>
+                        @endforeach
+                    </div>
+                    @if ($adaCv)
+                        <a href="{{ url($p['cv']) }}" download class="inline-flex min-h-11 flex-1 items-center justify-center rounded-full border-[1.5px] border-aksen px-4.5 text-[15px] font-semibold text-aksen transition hover:bg-aksen hover:text-aksen-isi">{{ __('Unduh CV') }}</a>
+                    @endif
+                </div>
             </div>
         </header>
 
@@ -455,6 +481,25 @@
                     if (e.key === 'ArrowLeft') geser(-1);
                     if (e.key === 'ArrowRight') geser(1);
                 });
+
+                // Menu garis tiga untuk HP dan tablet
+                const tombolMenu = document.querySelector('[data-tombol-menu]');
+                const panelMenu = document.getElementById('menu-seluler');
+                const aturMenu = (buka) => {
+                    tombolMenu.setAttribute('aria-expanded', String(buka));
+                    tombolMenu.setAttribute('aria-label', buka ? @json(__('Tutup menu')) : @json(__('Menu')));
+                    panelMenu.hidden = !buka;
+                };
+                tombolMenu.addEventListener('click', () => aturMenu(panelMenu.hidden));
+                panelMenu.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', () => aturMenu(false)));
+                addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && !panelMenu.hidden) {
+                        aturMenu(false);
+                        tombolMenu.focus();
+                    }
+                });
+                document.addEventListener('click', (e) => !panelMenu.hidden && !kepala.contains(e.target) && aturMenu(false));
+                matchMedia('(min-width: 64rem)').addEventListener('change', (e) => e.matches && aturMenu(false));
 
                 // Menu aktif mengikuti bagian yang sedang dilihat
                 const menu = document.querySelectorAll('[data-menu]');
