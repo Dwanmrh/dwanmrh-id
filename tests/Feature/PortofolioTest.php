@@ -130,11 +130,11 @@ test('udunan kembali tampil sebagai segera rilis kalau url-nya dikosongkan', fun
         ->assertDontSee('Coba Udunan');
 });
 
-test('angka ringkas menampilkan sistem live dan proyek yang sedang dikerjakan', function () {
+test('angka ringkas menampilkan sistem live dan proyek yang lagi diracik', function () {
     $this->get(route('home'))
         ->assertSee('4 sistem')
         ->assertSee('3 proyek')
-        ->assertSee('sedang dikerjakan')
+        ->assertSee('lagi diracik')
         ->assertDontSee('3 sistem');
 });
 

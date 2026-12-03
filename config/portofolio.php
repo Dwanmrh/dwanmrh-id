@@ -41,7 +41,7 @@ return [
         ['nilai' => '3,69', 'keterangan' => 'IPK, Cum Laude'],
         ['nilai' => '4 sistem', 'keterangan' => 'sudah live dan dipakai'],
         ['nilai' => 'BNSP', 'keterangan' => 'Certified Web Developer'],
-        ['nilai' => '3 proyek', 'keterangan' => 'sedang dikerjakan'],
+        ['nilai' => '3 proyek', 'keterangan' => 'lagi diracik'],
     ],
 
     'aplikasi_pribadi' => [

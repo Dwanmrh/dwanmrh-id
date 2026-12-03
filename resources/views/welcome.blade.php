@@ -213,7 +213,7 @@
 
                 <p data-muncul class="mb-2 text-[13px] font-semibold uppercase tracking-[.12em] text-cokelat">{{ __('Proyek pilihan') }}</p>
                 <h2 data-muncul style="--jeda: 80ms" class="mb-2 font-display text-[clamp(1.5rem,3vw,2rem)] font-bold leading-tight">{{ __('Dari magang, skripsi, sampai kerja tim') }}</h2>
-                <p data-muncul style="--jeda: 160ms" class="mb-6 max-w-165 leading-relaxed text-teks">{{ __('Sistem yang saya bangun untuk lembaga dan perkuliahan. Data pribadi di setiap tangkapan layar sudah disamarkan.') }}</p>
+                <p data-muncul style="--jeda: 160ms" class="mb-6 max-w-165 leading-relaxed text-teks">{{ __('Ada yang dipakai lembaga, ada juga yang dibuat untuk usaha. Data pribadi di setiap tangkapan layar sudah disamarkan.') }}</p>
                 <div class="grid gap-5 md:grid-cols-2">
                     @foreach ($p['proyek'] as $proyek)
                         <article data-muncul style="--jeda: {{ ($loop->index % 2) * 100 }}ms" class="flex flex-col items-start gap-2.5 rounded-2xl border border-garis bg-kartu p-6 transition hover:-translate-y-1 hover:border-tinta/40 hover:shadow-[0_16px_32px_-20px_rgba(22,33,58,.35)] motion-reduce:transform-none">
@@ -245,7 +245,7 @@
                         </article>
                     @endforeach
                 </div>
-                <p data-muncul class="mt-5 text-[15px] leading-relaxed text-teks">{{ __('Sedang dikembangkan juga: aplikasi internal untuk pengelolaan nilai siswa. Selebihnya ada di') }} <a href="https://github.com/{{ $p['kontak']['github'] }}" target="_blank" rel="noopener" class="font-semibold text-aksen underline-offset-4 hover:underline">github.com/{{ $p['kontak']['github'] }}</a>.</p>
+                <p data-muncul class="mt-5 text-[15px] leading-relaxed text-teks">{{ __('Selain ini, saya juga lagi menggarap beberapa aplikasi lain, salah satunya sistem pengelolaan nilai siswa. Proyek lainnya bisa dilihat di') }} <a href="https://github.com/{{ $p['kontak']['github'] }}" target="_blank" rel="noopener" class="font-semibold text-aksen underline-offset-4 hover:underline">github.com/{{ $p['kontak']['github'] }}</a>.</p>
             </section>
 
             {{-- Keahlian --}}
