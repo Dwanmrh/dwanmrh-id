@@ -340,23 +340,30 @@
             <span>dwanmrh.id</span>
         </footer>
 
+        {{-- Penampil foto: layar penuh di HP dan tablet, kartu di laptop. Foto digeser dengan jari (scroll-snap) atau tombol panah. --}}
         <dialog data-lightbox aria-labelledby="lightbox-judul"
-                class="m-auto w-[min(94vw,1100px)] max-w-none overflow-hidden rounded-2xl select-none border border-garis bg-kartu p-0 text-tinta backdrop:bg-navy/80 backdrop:backdrop-blur-sm">
-            <div class="flex items-center gap-3 border-b border-garis px-4 py-2.5">
-                <p id="lightbox-judul" data-lightbox-judul class="min-w-0 flex-1 truncate text-sm font-medium"></p>
-                <span data-lightbox-urutan class="text-sm text-redup"></span>
-                <button type="button" data-lightbox-tutup aria-label="{{ __('Tutup') }}" class="inline-flex size-10 items-center justify-center rounded-full transition hover:bg-latar">
-                    <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-                </button>
-            </div>
-            <div class="relative flex items-center justify-center bg-latar">
-                <img data-lightbox-gambar alt="" draggable="false" class="max-h-[78vh] w-auto max-w-full object-contain">
-                <button type="button" data-lightbox-geser="-1" aria-label="{{ __('Gambar sebelumnya') }}" class="absolute left-3 inline-flex size-11 items-center justify-center rounded-full bg-kartu/90 shadow transition hover:bg-kartu">
-                    <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-                </button>
-                <button type="button" data-lightbox-geser="1" aria-label="{{ __('Gambar berikutnya') }}" class="absolute right-3 inline-flex size-11 items-center justify-center rounded-full bg-kartu/90 shadow transition hover:bg-kartu">
-                    <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-                </button>
+                class="m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-[#0B1120] p-0 text-white select-none backdrop:bg-navy/80 backdrop:backdrop-blur-sm lg:m-auto lg:h-fit lg:w-[min(94vw,1100px)] lg:rounded-3xl lg:border lg:border-white/10 lg:shadow-2xl">
+            <div class="flex h-full flex-col lg:h-auto">
+                <div class="flex items-center justify-between gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2 lg:pt-3">
+                    <span data-lightbox-urutan class="rounded-full bg-white/10 px-3 py-1 text-xs font-medium tabular-nums text-white/80"></span>
+                    <button type="button" data-lightbox-tutup aria-label="{{ __('Tutup') }}" class="inline-flex size-10 items-center justify-center rounded-full bg-white/10 transition hover:bg-white/20 active:scale-95">
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <div class="relative min-h-0 flex-1 lg:flex-none">
+                    <div data-lightbox-jalur class="flex h-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain scrollbar-none lg:h-[70vh] [&::-webkit-scrollbar]:hidden"></div>
+                    <button type="button" data-lightbox-geser="-1" aria-label="{{ __('Gambar sebelumnya') }}" class="absolute top-1/2 left-3 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 backdrop-blur transition hover:bg-white/20 lg:inline-flex">
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                    </button>
+                    <button type="button" data-lightbox-geser="1" aria-label="{{ __('Gambar berikutnya') }}" class="absolute top-1/2 right-3 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 backdrop-blur transition hover:bg-white/20 lg:inline-flex">
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                    </button>
+                </div>
+                <div class="px-6 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center">
+                    <p id="lightbox-judul" data-lightbox-judul class="mx-auto line-clamp-2 max-w-xl text-sm font-medium text-white/90"></p>
+                    <div data-lightbox-titik class="mt-3 flex justify-center gap-1.5"></div>
+                    <p data-lightbox-petunjuk class="mt-2 text-xs text-white/50 lg:hidden">{{ __('Geser untuk melihat foto lainnya') }}</p>
+                </div>
             </div>
         </dialog>
 
@@ -447,55 +454,77 @@
                     });
                 }
 
-                // Perbesar gambar proyek dan sertifikat
+                // Penampil foto proyek dan sertifikat
                 const lightbox = document.querySelector('[data-lightbox]');
-                const gambarBesar = lightbox.querySelector('[data-lightbox-gambar]');
+                const jalur = lightbox.querySelector('[data-lightbox-jalur]');
+                const titik = lightbox.querySelector('[data-lightbox-titik]');
                 const tombolGeser = lightbox.querySelectorAll('[data-lightbox-geser]');
                 let galeri = [];
                 let posisi = 0;
-                const tampilkan = () => {
+                const perbarui = () => {
                     const item = galeri[posisi];
-                    gambarBesar.src = item.dataset.src;
-                    gambarBesar.alt = item.dataset.keterangan;
+                    const banyak = galeri.length > 1;
                     lightbox.querySelector('[data-lightbox-judul]').textContent = item.dataset.keterangan;
-                    lightbox.querySelector('[data-lightbox-urutan]').textContent = galeri.length > 1 ? `${posisi + 1}/${galeri.length}` : '';
-                    tombolGeser.forEach((t) => (t.hidden = galeri.length < 2));
+                    lightbox.querySelector('[data-lightbox-urutan]').textContent = banyak ? `${posisi + 1} / ${galeri.length}` : '';
+                    lightbox.querySelector('[data-lightbox-urutan]').hidden = !banyak;
+                    lightbox.querySelector('[data-lightbox-petunjuk]').hidden = !banyak;
+                    tombolGeser.forEach((t) => (t.hidden = !banyak));
+                    [...titik.children].forEach((t, i) => {
+                        t.className = `h-1.5 rounded-full transition-all duration-300 ${i === posisi ? 'w-6 bg-white' : 'w-1.5 bg-white/35'}`;
+                        t.setAttribute('aria-current', String(i === posisi));
+                    });
+                };
+                const menujuKe = (urutan, cara = halus) => {
+                    jalur.scrollTo({ left: urutan * jalur.clientWidth, behavior: cara });
                 };
                 document.querySelectorAll('[data-pratinjau]').forEach((pemicu) => {
                     pemicu.addEventListener('click', () => {
                         galeri = [...document.querySelectorAll(`[data-pratinjau][data-galeri="${pemicu.dataset.galeri}"]`)];
                         posisi = galeri.indexOf(pemicu);
-                        tampilkan();
+                        jalur.replaceChildren(...galeri.map((item) => {
+                            const slide = document.createElement('div');
+                            slide.dataset.slide = '';
+                            slide.className = 'flex h-full w-full flex-none snap-center items-center justify-center px-3 lg:px-16';
+                            const gambar = document.createElement('img');
+                            gambar.src = item.dataset.src;
+                            gambar.alt = item.dataset.keterangan;
+                            gambar.draggable = false;
+                            gambar.className = 'max-h-full max-w-full rounded-xl object-contain shadow-2xl';
+                            slide.append(gambar);
+                            return slide;
+                        }));
+                        titik.replaceChildren(...(galeri.length > 1 ? galeri.map((item, i) => {
+                            const t = document.createElement('button');
+                            t.type = 'button';
+                            t.setAttribute('aria-label', `${i + 1}`);
+                            t.addEventListener('click', () => menujuKe(i));
+                            return t;
+                        }) : []));
                         lightbox.showModal();
+                        akar.style.overflow = 'hidden';
+                        menujuKe(posisi, 'instant');
+                        perbarui();
                     });
                 });
-                const geser = (arah) => {
-                    posisi = (posisi + arah + galeri.length) % galeri.length;
-                    tampilkan();
-                };
+                // Nomor foto ikut berubah saat jalur digeser
+                jalur.addEventListener('scroll', () => {
+                    const baru = Math.round(jalur.scrollLeft / jalur.clientWidth);
+                    if (baru !== posisi && galeri[baru]) {
+                        posisi = baru;
+                        perbarui();
+                    }
+                }, { passive: true });
+                const geser = (arah) => menujuKe((posisi + arah + galeri.length) % galeri.length);
                 tombolGeser.forEach((t) => t.addEventListener('click', () => geser(Number(t.dataset.lightboxGeser))));
                 lightbox.querySelector('[data-lightbox-tutup]').addEventListener('click', () => lightbox.close());
-                lightbox.addEventListener('click', (e) => e.target === lightbox && lightbox.close());
+                // Ketuk area kosong di luar foto untuk menutup
+                lightbox.addEventListener('click', (e) => (e.target === lightbox || e.target.hasAttribute('data-slide')) && lightbox.close());
+                lightbox.addEventListener('close', () => (akar.style.overflow = ''));
                 lightbox.addEventListener('keydown', (e) => {
                     if (galeri.length < 2) return;
                     if (e.key === 'ArrowLeft') geser(-1);
                     if (e.key === 'ArrowRight') geser(1);
                 });
-
-                // Geser dengan jari di HP dan tablet: ke kiri untuk gambar berikutnya, ke kanan untuk sebelumnya
-                const areaGambar = gambarBesar.parentElement;
-                let sentuhAwal = null;
-                areaGambar.addEventListener('touchstart', (e) => {
-                    sentuhAwal = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
-                }, { passive: true });
-                areaGambar.addEventListener('touchend', (e) => {
-                    if (!sentuhAwal || galeri.length < 2) return;
-                    const jarakX = e.changedTouches[0].clientX - sentuhAwal.x;
-                    const jarakY = e.changedTouches[0].clientY - sentuhAwal.y;
-                    sentuhAwal = null;
-                    if (Math.abs(jarakX) > 50 && Math.abs(jarakX) > Math.abs(jarakY) * 1.5) geser(jarakX < 0 ? 1 : -1);
-                }, { passive: true });
-                areaGambar.addEventListener('touchcancel', () => (sentuhAwal = null), { passive: true });
 
                 // Menu garis tiga untuk HP dan tablet
                 const tombolMenu = document.querySelector('[data-tombol-menu]');
