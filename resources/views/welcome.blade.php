@@ -482,6 +482,21 @@
                     if (e.key === 'ArrowRight') geser(1);
                 });
 
+                // Geser dengan jari di HP dan tablet: ke kiri untuk gambar berikutnya, ke kanan untuk sebelumnya
+                const areaGambar = gambarBesar.parentElement;
+                let sentuhAwal = null;
+                areaGambar.addEventListener('touchstart', (e) => {
+                    sentuhAwal = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+                }, { passive: true });
+                areaGambar.addEventListener('touchend', (e) => {
+                    if (!sentuhAwal || galeri.length < 2) return;
+                    const jarakX = e.changedTouches[0].clientX - sentuhAwal.x;
+                    const jarakY = e.changedTouches[0].clientY - sentuhAwal.y;
+                    sentuhAwal = null;
+                    if (Math.abs(jarakX) > 50 && Math.abs(jarakX) > Math.abs(jarakY) * 1.5) geser(jarakX < 0 ? 1 : -1);
+                }, { passive: true });
+                areaGambar.addEventListener('touchcancel', () => (sentuhAwal = null), { passive: true });
+
                 // Menu garis tiga untuk HP dan tablet
                 const tombolMenu = document.querySelector('[data-tombol-menu]');
                 const panelMenu = document.getElementById('menu-seluler');
