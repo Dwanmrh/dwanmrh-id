@@ -39,9 +39,9 @@ return [
 
     'angka' => [
         ['nilai' => '3,69', 'keterangan' => 'IPK, Cum Laude'],
-        ['nilai' => '3 sistem', 'keterangan' => 'sudah live dan dipakai'],
+        ['nilai' => '4 sistem', 'keterangan' => 'sudah live dan dipakai'],
         ['nilai' => 'BNSP', 'keterangan' => 'Certified Web Developer'],
-        ['nilai' => 'ICIC 2026', 'keterangan' => 'penulis pertama paper'],
+        ['nilai' => '3 proyek', 'keterangan' => 'sedang dikerjakan'],
     ],
 
     'aplikasi_pribadi' => [
@@ -99,16 +99,6 @@ return [
             'gambar' => [
                 ['src' => 'gambar/proyek/teh-solo-kasir.webp', 'alt' => 'Halaman kasir dengan menu dan keranjang'],
                 ['src' => 'gambar/proyek/teh-solo-laporan.webp', 'alt' => 'Laporan penjualan dengan omzet, pengeluaran, dan menu terlaris'],
-            ],
-        ],
-        [
-            'judul' => 'Sistem Pengaduan Mahasiswa',
-            'label' => [['teks' => 'Mata kuliah · tim 2 orang', 'nada' => 'cokelat']],
-            'deskripsi' => 'Wadah aduan untuk mahasiswa, dosen, dan admin, lengkap dengan status penanganan. Saya mengerjakan backend-nya, termasuk aturan supaya tiap orang hanya bisa mengubah datanya sendiri.',
-            'teknologi' => 'Laravel 12 · MySQL',
-            'gambar' => [
-                ['src' => 'gambar/proyek/pengaduan-daftar.webp', 'alt' => 'Daftar pengaduan mahasiswa dengan status penanganan'],
-                ['src' => 'gambar/proyek/pengaduan-tanggapan.webp', 'alt' => 'Daftar tanggapan dosen'],
             ],
         ],
     ],

@@ -129,3 +129,17 @@ test('udunan kembali tampil sebagai segera rilis kalau url-nya dikosongkan', fun
         ->assertSee('Segera rilis')
         ->assertDontSee('Coba Udunan');
 });
+
+test('angka ringkas menampilkan sistem live dan proyek yang sedang dikerjakan', function () {
+    $this->get(route('home'))
+        ->assertSee('4 sistem')
+        ->assertSee('3 proyek')
+        ->assertSee('sedang dikerjakan')
+        ->assertDontSee('3 sistem');
+});
+
+test('proyek mata kuliah pengaduan tidak lagi ditampilkan', function () {
+    $this->get(route('home'))
+        ->assertDontSee('Sistem Pengaduan Mahasiswa')
+        ->assertDontSee('gambar/proyek/pengaduan-daftar.webp', false);
+});
