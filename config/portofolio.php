@@ -52,6 +52,12 @@ return [
             'url' => 'https://udunan.dwanmrh.id',
             'deskripsi' => 'Patungan tanpa drama. Catat siapa bayar apa, hitung bagian tiap orang secara otomatis, dan biarkan Udunan yang mengingatkan teman yang belum bayar. Ada juga pesan tagih siap kirim ke WhatsApp, jadi nagih nggak perlu canggung lagi.',
             'teknologi' => 'Laravel · Livewire · MySQL · Tailwind CSS · bisa dipasang di HP (PWA)',
+            // Logo ditampilkan kecil di kartu, lengkap dengan arti bentuknya.
+            'logo' => [
+                'warna' => '#4F46E5',
+                'path' => ['M18 22V6A16 16 0 1 0 34 22Z', 'M22 18V2a16 16 0 0 1 16 16Z'],
+                'arti' => 'Soal logonya: lingkaran itu total tagihan, potongan yang ditarik keluar itu bagianmu.',
+            ],
             'gambar' => [
                 ['src' => 'gambar/proyek/udunan-beranda.webp', 'alt' => 'Halaman depan Udunan dengan kalkulator patungan yang bisa langsung dicoba'],
                 ['src' => 'gambar/proyek/udunan-cara-kerja.webp', 'alt' => 'Tiga langkah cara kerja Udunan: buat grup, catat tagihan, bayar dan konfirmasi'],

@@ -143,3 +143,15 @@ test('proyek mata kuliah pengaduan tidak lagi ditampilkan', function () {
         ->assertDontSee('Sistem Pengaduan Mahasiswa')
         ->assertDontSee('gambar/proyek/pengaduan-daftar.webp', false);
 });
+
+test('kartu udunan menampilkan logo beserta artinya', function () {
+    $this->get(route('home'))
+        ->assertSee('M22 18V2a16 16 0 0 1 16 16Z', false)
+        ->assertSee('lingkaran itu total tagihan, potongan yang ditarik keluar itu bagianmu');
+});
+
+test('arti logo udunan ikut diterjemahkan', function () {
+    $this->withHeader('Accept-Language', 'en-US,en;q=0.9')
+        ->get(route('home'))
+        ->assertSee('the circle is the total bill, and the slice pulled out is your share');
+});

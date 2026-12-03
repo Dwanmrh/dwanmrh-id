@@ -178,6 +178,18 @@
                             <h3 class="font-display text-[32px] font-bold">{{ $app['nama'] }}</h3>
                             <p class="text-[17px] leading-relaxed text-[#E6E9F0]">{{ __($app['deskripsi']) }}</p>
                             <p class="text-sm text-pucat">{{ __($app['teknologi']) }}</p>
+                            @if (! empty($app['logo']))
+                                <div class="flex items-center gap-3 rounded-xl bg-panel-muda px-4 py-3">
+                                    <span class="flex size-10 flex-none items-center justify-center rounded-[10px]" style="background-color: {{ $app['logo']['warna'] }}">
+                                        <svg class="size-6 fill-white" viewBox="0 0 40 40" aria-hidden="true">
+                                            @foreach ($app['logo']['path'] as $path)
+                                                <path d="{{ $path }}" />
+                                            @endforeach
+                                        </svg>
+                                    </span>
+                                    <p class="text-sm leading-snug text-[#E6E9F0]">{{ __($app['logo']['arti']) }}</p>
+                                </div>
+                            @endif
                             @if ($app['url'])
                                 <a href="{{ $app['url'] }}" target="_blank" rel="noopener" class="group inline-flex min-h-12 items-center gap-2 rounded-full bg-krem px-6 font-semibold text-navy transition hover:bg-white">
                                     {{ __('Coba :nama', ['nama' => $app['nama']]) }}
