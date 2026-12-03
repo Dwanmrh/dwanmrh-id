@@ -49,8 +49,7 @@ return [
             'nama' => 'Udunan',
             'subdomain' => 'udunan',
             'status' => 'Segera rilis',
-            // Isi dengan https://udunan.dwanmrh.id setelah aplikasinya online.
-            'url' => null,
+            'url' => 'https://udunan.dwanmrh.id',
             'deskripsi' => 'Patungan tanpa drama. Catat siapa bayar apa, hitung bagian tiap orang secara otomatis, dan biarkan Udunan yang mengingatkan teman yang belum bayar. Ada juga pesan tagih siap kirim ke WhatsApp, jadi nagih nggak perlu canggung lagi.',
             'teknologi' => 'Laravel · Livewire · MySQL · Tailwind CSS · bisa dipasang di HP (PWA)',
             'gambar' => [

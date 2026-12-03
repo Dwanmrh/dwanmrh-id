@@ -115,14 +115,17 @@ test('tombol unduh cv hanya muncul kalau filenya ada', function () {
     $this->get(route('home'))->assertDontSee('Unduh CV');
 });
 
-test('udunan tampil sebagai segera rilis sampai url-nya diisi', function () {
+test('udunan tampil aktif dengan tombol coba karena url-nya sudah diisi', function () {
+    $this->get(route('home'))
+        ->assertSee('Aktif · bisa dicoba')
+        ->assertSee('Coba Udunan')
+        ->assertSee('https://udunan.dwanmrh.id', false);
+});
+
+test('udunan kembali tampil sebagai segera rilis kalau url-nya dikosongkan', function () {
+    config(['portofolio.aplikasi_pribadi.0.url' => null]);
+
     $this->get(route('home'))
         ->assertSee('Segera rilis')
         ->assertDontSee('Coba Udunan');
-
-    config(['portofolio.aplikasi_pribadi.0.url' => 'https://udunan.dwanmrh.id']);
-
-    $this->get(route('home'))
-        ->assertSee('Coba Udunan')
-        ->assertSee('https://udunan.dwanmrh.id', false);
 });
