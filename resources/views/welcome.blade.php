@@ -74,7 +74,7 @@
                         <svg class="hidden size-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
                     </button>
                     @if ($adaCv)
-                        <a href="{{ url($p['cv']) }}" download class="hidden min-h-11 items-center rounded-full px-4.5 ring-2 ring-aksen ring-inset text-[15px] font-semibold text-aksen transition hover:bg-aksen hover:text-aksen-isi lg:inline-flex">{{ __('Unduh CV') }}</a>
+                        <a href="{{ url($p['cv']) }}" download class="hidden min-h-11 items-center rounded-full px-4.5 border-2 border-aksen text-[15px] font-semibold text-aksen transition hover:bg-aksen hover:text-aksen-isi lg:inline-flex">{{ __('Unduh CV') }}</a>
                     @endif
                     <button type="button" data-tombol-menu aria-expanded="false" aria-controls="menu-seluler" aria-label="{{ __('Menu') }}"
                             class="group inline-flex size-11 items-center justify-center rounded-full border border-garis bg-kartu transition hover:border-tinta lg:hidden">
@@ -102,7 +102,7 @@
                         @endforeach
                     </div>
                     @if ($adaCv)
-                        <a href="{{ url($p['cv']) }}" download class="inline-flex min-h-11 flex-1 items-center justify-center rounded-full px-4.5 ring-2 ring-aksen ring-inset text-[15px] font-semibold text-aksen transition hover:bg-aksen hover:text-aksen-isi">{{ __('Unduh CV') }}</a>
+                        <a href="{{ url($p['cv']) }}" download class="inline-flex min-h-11 flex-1 items-center justify-center rounded-full px-4.5 border-2 border-aksen text-[15px] font-semibold text-aksen transition hover:bg-aksen hover:text-aksen-isi">{{ __('Unduh CV') }}</a>
                     @endif
                 </div>
             </div>
@@ -128,7 +128,7 @@
                             {{ __('Lihat proyek saya') }}
                             <svg class="size-4 transition group-hover:translate-x-0.5 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                         </a>
-                        <a href="#kontak" class="inline-flex min-h-13 items-center rounded-full bg-kartu px-6.5 font-semibold ring-2 ring-tinta ring-inset transition dark:ring-tinta/75 hover:bg-tinta hover:text-latar">{{ __('Yuk, ngobrol') }}</a>
+                        <a href="#kontak" class="inline-flex min-h-13 items-center rounded-full bg-kartu px-6.5 font-semibold border-2 border-tinta transition dark:border-tinta/75 hover:bg-tinta hover:text-latar">{{ __('Yuk, ngobrol') }}</a>
                     </div>
                     <dl data-muncul style="--jeda: 400ms" class="mt-2 grid w-full grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-3">
                         @foreach ($p['angka'] as $angka)
