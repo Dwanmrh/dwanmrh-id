@@ -51,7 +51,7 @@
     "Magang · tim 2 orang": "Internship · team of 2",
     "Masih dalam tahap ide dan riset. Nantikan, ya.": "Still in the idea and research stage. Stay tuned.",
     "Mau menawarkan pekerjaan, ajak kolaborasi, atau sekadar tanya soal aplikasi? Pintu saya selalu terbuka.": "Have a job offer, a collaboration idea, or just a question about an app? My door is always open.",
-    "Mengganti penilaian kesehatan dan kesamaptaan jasmani yang tadinya pakai kertas dan Excel. Nilai keluar otomatis sesuai jenis kelamin dan golongan umur, sudah mengelola 1.162 data siswa, dan papernya saya presentasikan di ICIC 2026.": "Replaces health and physical fitness scoring that used to run on paper and Excel. Scores are calculated automatically by gender and age group, it already manages 1,162 student records, and I presented its paper at ICIC 2026.",
+    "Mengganti penilaian kesehatan dan kesamaptaan jasmani yang tadinya pakai kertas dan Excel. Nilai keluar otomatis sesuai jenis kelamin dan golongan umur, sudah mengelola 1.162 data siswa, dan papernya, yang saya presentasikan di ICIC 2026, sudah terbit di IEEE Xplore.": "Replaces health and physical fitness scoring that used to run on paper and Excel. Scores are calculated automatically by gender and age group, it already manages 1,162 student records, and its paper, which I presented at ICIC 2026, is now published in IEEE Xplore.",
     "Menggantikan pendataan siswa Setukpa yang tadinya lewat Google Form dengan satu aplikasi. Siswa mengisi data diri yang langsung dicocokkan dengan NOSIS dan NRP, lalu menilai rekan seperleton lewat Nisos. Admin tinggal memantau pengisian, melihat rekap, dan mengekspor berkas siap unggah ke SIPL.": "Replaces Setukpa's Google Form student data collection with a single app. Students fill in their details, which are matched instantly against their student ID and NRP, then rate their platoon peers through Nisos. Admins monitor progress, view summaries, and export files ready to upload to SIPL.",
     "Menu": "Menu",
     "Mode gelap": "Dark mode",
@@ -60,7 +60,6 @@
     "Soal logonya: lingkaran itu total tagihan, potongan yang ditarik keluar itu bagianmu.": "About the logo: the circle is the total bill, and the slice pulled out is your share.",
     "Pencapaian": "Achievements",
     "Pendukung": "Supporting",
-    "Penulis pertama, tentang otomasi penilaian kesehatan dan kesamaptaan jasmani": "First author, on automating health and physical fitness assessment",
     "Perbesar": "Enlarge",
     "Piagam Penghargaan": "Certificate of Appreciation",
     "Pilih bahasa": "Choose language",
@@ -94,5 +93,8 @@
     "Yuk, ngobrol": "Let's talk",
     "aplikasi berikutnya": "next app",
     "dari ide sampai online": "from idea to live",
-    "sudah live dan dipakai": "live and in use"
+    "sudah live": "live",
+    "Publikasi IEEE, ICIC 2026": "IEEE Publication, ICIC 2026",
+    "Penulis pertama paper tentang otomasi penilaian kesehatan dan kesamaptaan jasmani, terbit di IEEE Xplore": "First author of a paper on automating health and physical fitness assessment, published in IEEE Xplore",
+    "Baca di IEEE Xplore": "Read on IEEE Xplore"
 }

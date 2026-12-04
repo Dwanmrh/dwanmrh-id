@@ -39,7 +39,7 @@ return [
 
     'angka' => [
         ['nilai' => '3,69', 'keterangan' => 'IPK, Cum Laude'],
-        ['nilai' => '4 sistem', 'keterangan' => 'sudah live dan dipakai'],
+        ['nilai' => '4 sistem', 'keterangan' => 'sudah live'],
         ['nilai' => 'BNSP', 'keterangan' => 'Certified Web Developer'],
         ['nilai' => '3 proyek', 'keterangan' => 'lagi diracik'],
     ],
@@ -80,7 +80,7 @@ return [
         [
             'judul' => 'SIPKKJ',
             'label' => [['teks' => 'Live', 'nada' => 'live'], ['teks' => 'Skripsi · solo', 'nada' => 'cokelat']],
-            'deskripsi' => 'Mengganti penilaian kesehatan dan kesamaptaan jasmani yang tadinya pakai kertas dan Excel. Nilai keluar otomatis sesuai jenis kelamin dan golongan umur, sudah mengelola 1.162 data siswa, dan papernya saya presentasikan di ICIC 2026.',
+            'deskripsi' => 'Mengganti penilaian kesehatan dan kesamaptaan jasmani yang tadinya pakai kertas dan Excel. Nilai keluar otomatis sesuai jenis kelamin dan golongan umur, sudah mengelola 1.162 data siswa, dan papernya, yang saya presentasikan di ICIC 2026, sudah terbit di IEEE Xplore.',
             'teknologi' => 'Laravel 12 · MySQL · Import/Export Excel',
             'gambar' => [
                 ['src' => 'gambar/proyek/sipkkj-kesjas-awal.webp', 'alt' => 'Halaman Nilai Kesjas Awal dengan rekap kategori otomatis (nama dan NOSIS disamarkan)'],
@@ -119,7 +119,7 @@ return [
     'pencapaian' => [
         ['judul' => 'Certified Web Developer', 'keterangan' => 'BNSP · berlaku 2026–2029', 'gambar' => 'gambar/sertifikat/bnsp-cwdev.webp'],
         ['judul' => 'IT Specialist: HTML and CSS', 'keterangan' => 'Certiport · berlaku 2026–2031', 'gambar' => 'gambar/sertifikat/certiport-html-css.webp'],
-        ['judul' => 'Paper ICIC-APTIKOM 2026', 'keterangan' => 'Penulis pertama, tentang otomasi penilaian kesehatan dan kesamaptaan jasmani', 'gambar' => 'gambar/sertifikat/icic-aptikom-2026.webp'],
+        ['judul' => 'Publikasi IEEE, ICIC 2026', 'keterangan' => 'Penulis pertama paper tentang otomasi penilaian kesehatan dan kesamaptaan jasmani, terbit di IEEE Xplore', 'gambar' => 'gambar/sertifikat/icic-aptikom-2026.webp', 'tautan' => 'https://doi.org/10.1109/ICIC71916.2026.11798893', 'teks_tautan' => 'Baca di IEEE Xplore'],
         ['judul' => 'Piagam Penghargaan', 'keterangan' => 'Dari Kepala Setukpa Lemdiklat Polri atas pembangunan website resmi', 'gambar' => 'gambar/sertifikat/piagam-setukpa.webp'],
     ],
 

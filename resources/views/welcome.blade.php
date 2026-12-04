@@ -297,6 +297,12 @@
                             @endif
                             <p class="mb-1.5 font-semibold">{{ __($capaian['judul']) }}</p>
                             <p class="text-sm leading-normal text-redup">{{ __($capaian['keterangan']) }}</p>
+                            @if (! empty($capaian['tautan']))
+                                <a href="{{ $capaian['tautan'] }}" target="_blank" rel="noopener" class="mt-2.5 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-aksen underline-offset-4 hover:underline">
+                                    {{ __($capaian['teks_tautan'] ?? 'Lihat') }}
+                                    <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                                </a>
+                            @endif
                         </li>
                     @endforeach
                 </ul>
